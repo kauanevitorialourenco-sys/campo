@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Agro Forte - Futuro Sustentável</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #2ecc71, #27ae60);
+    color: white;
+    text-align: center;
+}
+
+header {
+    padding: 60px;
+    background: linear-gradient(90deg, #16a085, #2ecc71);
+}
+
+h1 {
+    font-size: 48px;
+    margin: 0;
+}
+
+h2 {
+    color: #f1c40f;
+}
+
+.section {
+    padding: 40px;
+    background-color: rgba(0,0,0,0.2);
+    margin: 20px;
+    border-radius: 20px;
+}
+
+img {
+    width: 250px;
+    border-radius: 15px;
+    margin: 15px;
+}
+
+button {
+    background-color: #f1c40f;
+    border: none;
+    padding: 12px 25px;
+    font-size: 16px;
+    border-radius: 10px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+button:hover {
+    background-color: #f39c12;
+}
+
+.quiz-container {
+    background-color: rgba(0,0,0,0.3);
+    padding: 30px;
+    border-radius: 20px;
+    margin: 20px;
+}
+
+.footer {
+    padding: 20px;
+    background-color: #145a32;
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+<h1>🌱 Agro Forte, Futuro Sustentável 🌍</h1>
+<p>Equilíbrio entre Produção e Meio Ambiente</p>
+</header>
+
+<div class="section">
+<h2>🚜 Tecnologia no Campo</h2>
+<p>O uso de drones, sensores e máquinas modernas aumenta a produção de alimentos sem prejudicar o meio ambiente.</p>
+<img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6" alt="Plantação">
+<img src="https://images.unsplash.com/photo-1560493676-04071c5f467b" alt="Drone na agricultura">
+</div>
+
+<div class="section">
+<h2>🌎 Sustentabilidade</h2>
+<p>A agricultura sustentável usa menos água, protege o solo e reduz o uso de agrotóxicos.</p>
+<img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef" alt="Campo verde">
+</div>
+
+<div class="quiz-container">
+<h2>🎮 QUIZ DO AGRO SUSTENTÁVEL</h2>
+
+<p id="pergunta">Clique no botão para começar!</p>
+<button onclick="proximaPergunta()">Começar Quiz</button>
+<br><br>
+<button onclick="responder(0)">A</button>
+<button onclick="responder(1)">B</button>
+<button onclick="responder(2)">C</button>
+
+<p id="resultado"></p>
+</div>
+
+<div class="footer">
+<p>Projeto Escolar - 2026</p>
+</div>
+
+<script>
+const perguntas = [
+{
+pergunta: "Qual tecnologia ajuda a monitorar plantações?",
+opcoes: ["Televisão", "Drone", "Rádio"],
+correta: 1
+},
+{
+pergunta: "O que a agricultura sustentável protege?",
+opcoes: ["Solo e água", "Plástico", "Poluição"],
+correta: 0
+},
+{
+pergunta: "Qual é o objetivo do agro sustentável?",
+opcoes: ["Destruir florestas", "Equilibrar produção e natureza", "Aumentar lixo"],
+correta: 1
+}
+];
+
+let perguntaAtual = -1;
+
+function proximaPergunta() {
+perguntaAtual++;
+if (perguntaAtual < perguntas.length) {
+document.getElementById("pergunta").innerText = perguntas[perguntaAtual].pergunta;
+document.getElementById("resultado").innerText = "";
+} else {
+document.getElementById("pergunta").innerText = "🎉 Parabéns! Você terminou o quiz!";
+}
+}
+
+function responder(opcao) {
+if (perguntaAtual >= 0 && perguntaAtual < perguntas.length) {
+if (opcao === perguntas[perguntaAtual].correta) {
+document.getElementById("resultado").innerText = "✅ Resposta correta!";
+} else {
+document.getElementById("resultado").innerText = "❌ Resposta errada!";
+}
+}
+}
+</script>
+
+</body>
+</html>
